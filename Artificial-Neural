@@ -1,0 +1,31 @@
+import numpy as np
+
+# Set random seed for reproducibility
+np.random.seed(42)
+
+# tanh activation function
+def tanh(x):
+    return np.tanh(x)
+
+# Input vector
+X = np.array([1.0, -1.0])
+
+# Biases
+b1 = 0.5
+b2 = 0.7
+
+# Random weights in range [-0.5, 0.5]
+W1 = np.random.uniform(-0.5, 0.5, (2, 2))  # Input → Hidden
+W2 = np.random.uniform(-0.5, 0.5, (2,))   # Hidden → Output
+
+# Forward pass
+hidden_input = np.dot(W1, X) + b1
+hidden_output = tanh(hidden_input)
+
+output_input = np.dot(W2, hidden_output) + b2
+output = tanh(output_input)
+
+# Print results
+print("Input:", X)
+print("Hidden layer output:", hidden_output)
+print("Network output:", output)
